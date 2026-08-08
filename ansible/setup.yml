@@ -1,0 +1,25 @@
+---
+- name: Configure Windows DevOps Environment
+  hosts: local
+
+  tasks:
+
+    - name: Ensure Git is installed
+      win_chocolatey:
+        name: git
+        state: present
+
+    - name: Ensure Docker Desktop is installed
+      win_chocolatey:
+        name: docker-desktop
+        state: present
+
+    - name: Ensure kubectl is installed
+      win_chocolatey:
+        name: kubernetes-cli
+        state: present
+
+    - name: Ensure Minikube is installed
+      win_chocolatey:
+        name: minikube
+        state: present
