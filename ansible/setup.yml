@@ -1,0 +1,37 @@
+---
+- name: Configure Northwind DevOps Environment
+  hosts: local
+  connection: local
+  gather_facts: yes
+
+  tasks:
+
+    - name: Check Python installation
+      command: python3 --version
+      register: python_version
+      changed_when: false
+
+    - name: Display Python version
+      debug:
+        msg: "{{ python_version.stdout }}"
+
+    - name: Check Git installation
+      command: git --version
+      register: git_version
+      changed_when: false
+
+    - name: Display Git version
+      debug:
+        msg: "{{ git_version.stdout }}"
+
+    - name: Create application workspace
+      file:
+        path: /tmp/northwind
+        state: directory
+        mode: '0755'
+
+    - name: Create deployment directory
+      file:
+        path: /tmp/northwind/deployment
+        state: directory
+        mode: '0755'
